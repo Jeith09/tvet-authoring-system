@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TVET Learning Resource Authoring System - Create TESDA-compliant Competency-Based Learning Materials for BTLEd and BTVTEd programs">
+  <meta name="theme-color" content="#0052cc">
+  
+  <title>TVET Learning Resource Authoring System</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='10' fill='%230052cc'/%3E%3Ctext x='50' y='68' font-family='system-ui' font-size='50' font-weight='bold' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  
+  <!-- Preload critical resources -->
+  <link rel="modulepreload" href="js/db.js">
+  <link rel="modulepreload" href="js/state.js">
+  <link rel="modulepreload" href="js/app.js">
+</head>
+<body>
+  <!-- Skip to main content for accessibility -->
+  <a href="#main-editor" class="skip-link">Skip to main content</a>
+  
+  <!-- Main Application Container -->
+  <div id="app" class="app">
+    
+    <!-- Application Header -->
+    <header class="app-header">
+      <div class="app-header__brand">
+        <svg class="app-header__logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="4" fill="#0052cc"/>
+          <path d="M8 10h16v2H8v-2zm0 5h16v2H8v-2zm0 5h10v2H8v-2z" fill="white"/>
+        </svg>
+        <h1 class="app-header__title">TVET Authoring System</h1>
+        <span class="app-header__subtitle" id="projectTitle"></span>
+      </div>
+      
+      <div class="app-header__actions">
+        <!-- Save Status Indicator -->
+        <div class="status-indicator" id="saveStatus">
+          <span class="status-indicator__dot"></span>
+          <span class="status-indicator__text">Ready</span>
+        </div>
+        
+        <!-- Main Actions -->
+        <button type="button" class="btn btn--ghost btn--icon" id="btnUndo" title="Undo (Ctrl+Z)" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+          </svg>
+        </button>
+        
+        <button type="button" class="btn btn--ghost btn--icon" id="btnRedo" title="Redo (Ctrl+Y)" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/>
+          </svg>
+        </button>
+        
+        <div class="divider divider--vertical"></div>
+        
+        <button type="button" class="btn btn--ghost btn--icon" id="btnSave" title="Save Project (Ctrl+S)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+          </svg>
+        </button>
+        
+        <button type="button" class="btn btn--ghost btn--icon" id="btnExport" title="Export to DOCX">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+        
+        <div class="divider divider--vertical"></div>
+        
+        <button type="button" class="btn btn--secondary btn--sm" id="btnNewProject">
+          New Project
+        </button>
+        
+        <button type="button" class="btn btn--ghost btn--icon" id="btnSettings" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    
+    <!-- Main Content Area -->
+    <main class="app-main" id="appMain">
+      
+      <!-- Welcome Screen (shown when no project is open) -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <svg class="welcome-screen__logo" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="80" height="80" rx="12" fill="#0052cc"/>
+          <path d="M20 25h40v5H20v-5zm0 12h40v5H20v-5zm0 12h25v5H20v-5z" fill="white"/>
+        </svg>
+        <h2 class="welcome-screen__title">TVET Learning Resource Authoring System</h2>
+        <p class="welcome-screen__subtitle">Create TESDA-compliant Competency-Based Learning Materials for BTLEd and BTVTEd programs</p>
+        
+        <div class="welcome-screen__actions">
+          <button type="button" class="btn btn--primary btn--lg" id="btnCreateProject" style="width: 100%;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Create New Project
+          </button>
+          
+          <button type="button" class="btn btn--secondary btn--lg" id="btnOpenProject" style="width: 100%;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            Open Existing Project
+          </button>
+          
+          <button type="button" class="btn btn--ghost btn--lg" id="btnImportProject" style="width: 100%;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Import from JSON
+          </button>
+        </div>
+        
+        <!-- Recent Projects -->
+        <div class="welcome-screen__recent" id="recentProjectsSection" style="display: none;">
+          <h3 class="welcome-screen__recent-title">Recent Projects</h3>
+          <div class="welcome-screen__recent-list" id="recentProjectsList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Editor Interface (shown when project is open) -->
+      <div class="editor-interface" id="editorInterface" style="display: none;">
+        
+        <!-- Left Sidebar - Document Tree -->
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar__header">
+            <span class="sidebar__title">Document Structure</span>
+            <div class="sidebar__toolbar">
+              <button type="button" class="btn btn--ghost btn--icon btn--sm" id="btnAddUnit" title="Add Unit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn--ghost btn--icon btn--sm" id="btnExpandAll" title="Expand All">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn--ghost btn--icon btn--sm" id="btnCollapseAll" title="Collapse All">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="sidebar__content">
+            <div id="documentTree" class="tree">
+              <!-- Tree populated dynamically -->
+            </div>
+          </div>
+          
+          <div class="sidebar__footer">
+            <div class="progress" title="Completion Progress">
+              <div class="progress__bar" id="completionProgress" style="width: 0%"></div>
+            </div>
+            <div style="margin-top: 4px; font-size: 11px; color: var(--color-neutral-500);">
+              <span id="completionText">0% complete</span>
+            </div>
+          </div>
+          
+          <!-- Resize Handle -->
+          <div class="panel-resizer panel-resizer--left" id="sidebarResizer"></div>
+        </aside>
+        
+        <!-- Main Editor Panel -->
+        <section class="editor-panel" id="main-editor">
+          <!-- Editor Toolbar -->
+          <div class="editor-toolbar" id="editorToolbar">
+            <div class="editor-toolbar__group">
+              <select class="toolbar-select" id="blockTypeSelect" title="Block Type">
+                <option value="p">Paragraph</option>
+                <option value="h1">Heading 1</option>
+                <option value="h2">Heading 2</option>
+                <option value="h3">Heading 3</option>
+                <option value="h4">Heading 4</option>
+              </select>
+            </div>
+            
+            <div class="editor-toolbar__divider"></div>
+            
+            <div class="editor-toolbar__group">
+              <button type="button" class="toolbar-btn" id="btnBold" title="Bold (Ctrl+B)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/>
+                </svg>
+              </button>
+              <button type="button" class="toolbar-btn" id="btnItalic" title="Italic (Ctrl+I)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/>
+                </svg>
+              </button>
+              <button type="button" class="toolbar-btn" id="btnUnderline" title="Underline (Ctrl+U)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3"/><line x1="4" y1="21" x2="20" y2="21"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="editor-toolbar__divider"></div>
+            
+            <div class="editor-toolbar__group">
+              <button type="button" class="toolbar-btn" id="btnBulletList" title="Bullet List">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1" fill="currentColor"/><circle cx="3" cy="12" r="1" fill="currentColor"/><circle cx="3" cy="18" r="1" fill="currentColor"/>
+                </svg>
+              </button>
+              <button type="button" class="toolbar-btn" id="btnNumberList" title="Numbered List">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="editor-toolbar__divider"></div>
+            
+            <div class="editor-toolbar__group">
+              <button type="button" class="toolbar-btn" id="btnInsertTable" title="Insert Table">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>
+                </svg>
+              </button>
+              <button type="button" class="toolbar-btn" id="btnInsertImage" title="Insert Image">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="editor-toolbar__divider"></div>
+            
+            <div class="editor-toolbar__group">
+              <button type="button" class="toolbar-btn" id="btnInsertRef" title="Insert Reference">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Editor Container -->
+          <div class="editor-container" id="editorContainer">
+            <div class="editor-page">
+              <div class="editor-content" id="editorContent" contenteditable="true" spellcheck="true">
+                <!-- Content edited here -->
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Right Properties Panel -->
+        <aside class="properties-panel" id="propertiesPanel">
+          <div class="properties-panel__header">
+            <span class="properties-panel__title">Properties</span>
+            <button type="button" class="btn btn--ghost btn--icon btn--sm" id="btnCloseProperties" title="Close Panel">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="properties-panel__tabs">
+            <button type="button" class="tab tab--active" data-tab="properties">Properties</button>
+            <button type="button" class="tab" data-tab="ai-assistant">AI Assistant</button>
+            <button type="button" class="tab" data-tab="references">References</button>
+          </div>
+          
+          <div class="properties-panel__content" id="propertiesContent">
+            <!-- Properties Tab -->
+            <div class="tab-content" id="tabProperties">
+              <div class="properties-section">
+                <h4 class="properties-section__title">Section Details</h4>
+                <div class="properties-section__content">
+                  <div class="form-group">
+                    <label class="form-label" for="sectionTitle">Title</label>
+                    <input type="text" class="input" id="sectionTitle" placeholder="Section title">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="sectionType">Type</label>
+                    <select class="input select" id="sectionType">
+                      <option value="information">Information Sheet</option>
+                      <option value="self-check">Self-Check</option>
+                      <option value="task">Task Sheet</option>
+                      <option value="operation">Operation Sheet</option>
+                      <option value="job">Job Sheet</option>
+                      <option value="assessment">Assessment</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="sectionStatus">Status</label>
+                    <select class="input select" id="sectionStatus">
+                      <option value="draft">Draft</option>
+                      <option value="in-progress">In Progress</option>
+                      <option value="review">Ready for Review</option>
+                      <option value="complete">Complete</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="properties-section">
+                <h4 class="properties-section__title">Learning Objectives</h4>
+                <div class="properties-section__content">
+                  <div id="learningObjectives">
+                    <!-- Objectives listed here -->
+                  </div>
+                  <button type="button" class="btn btn--text btn--sm" id="btnAddObjective">
+                    + Add Objective
+                  </button>
+                </div>
+              </div>
+              
+              <div class="properties-section">
+                <h4 class="properties-section__title">Word Count</h4>
+                <div class="properties-section__content">
+                  <div style="font-size: 13px; color: var(--color-neutral-600);">
+                    <div>Words: <strong id="wordCount">0</strong></div>
+                    <div>Characters: <strong id="charCount">0</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- AI Assistant Tab -->
+            <div class="tab-content" id="tabAiAssistant" style="display: none;">
+              <div class="properties-section">
+                <h4 class="properties-section__title">AI Writing Assistant</h4>
+                <div class="properties-section__content">
+                  <div class="form-group">
+                    <label class="form-label" for="aiPromptSelect">Prompt Template</label>
+                    <select class="input select" id="aiPromptSelect">
+                      <option value="">Select a prompt...</option>
+                      <option value="expand">Expand Content</option>
+                      <option value="simplify">Simplify Language</option>
+                      <option value="objectives">Generate Objectives</option>
+                      <option value="assessment">Create Assessment Items</option>
+                      <option value="procedure">Write Procedure Steps</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="aiCustomPrompt">Custom Instructions</label>
+                    <textarea class="input textarea" id="aiCustomPrompt" rows="4" placeholder="Enter custom instructions for AI..."></textarea>
+                  </div>
+                  <button type="button" class="btn btn--primary" id="btnGenerateAI" style="width: 100%;">
+                    Generate with AI
+                  </button>
+                  <p class="form-hint" style="margin-top: 8px;">
+                    Copy the generated prompt to use with your preferred AI tool.
+                  </p>
+                </div>
+              </div>
+              
+              <div class="properties-section">
+                <h4 class="properties-section__title">Generated Prompt</h4>
+                <div class="properties-section__content">
+                  <div id="generatedPrompt" style="font-size: 12px; background: var(--color-neutral-50); padding: 12px; border-radius: 4px; max-height: 200px; overflow-y: auto; white-space: pre-wrap;">
+                    Select a prompt template and click Generate to create an AI prompt.
+                  </div>
+                  <button type="button" class="btn btn--secondary btn--sm" id="btnCopyPrompt" style="width: 100%; margin-top: 8px;">
+                    Copy to Clipboard
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- References Tab -->
+            <div class="tab-content" id="tabReferences" style="display: none;">
+              <div class="properties-section">
+                <h4 class="properties-section__title">Project References</h4>
+                <div class="properties-section__content">
+                  <div id="referencesList" class="file-list">
+                    <!-- References listed here -->
+                  </div>
+                  <button type="button" class="btn btn--secondary btn--sm" id="btnAddReference" style="width: 100%; margin-top: 8px;">
+                    + Add Reference
+                  </button>
+                </div>
+              </div>
+              
+              <div class="properties-section">
+                <h4 class="properties-section__title">Project Images</h4>
+                <div class="properties-section__content">
+                  <div id="imagesList" class="file-list">
+                    <!-- Images listed here -->
+                  </div>
+                  <button type="button" class="btn btn--secondary btn--sm" id="btnAddImage" style="width: 100%; margin-top: 8px;">
+                    + Add Image
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Resize Handle -->
+          <div class="panel-resizer panel-resizer--right" id="propertiesResizer"></div>
+        </aside>
+        
+      </div>
+      
+    </main>
+    
+    <!-- Status Bar -->
+    <footer class="status-bar" id="statusBar">
+      <div class="status-bar__left">
+        <div class="status-bar__item">
+          <span class="status-bar__indicator status-bar__indicator--success" id="connectionStatus"></span>
+          <span>Offline Ready</span>
+        </div>
+        <div class="status-bar__item" id="autoSaveStatus">
+          Auto-save: On
+        </div>
+      </div>
+      <div class="status-bar__right">
+        <div class="status-bar__item" id="cursorPosition">
+          Line 1, Column 1
+        </div>
+        <div class="status-bar__item" id="documentStats">
+          0 words
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <!-- Modal: New Project -->
+  <div class="modal-overlay" id="modalNewProject">
+    <div class="modal modal--lg">
+      <div class="modal__header">
+        <h2 class="modal__title">Create New Project</h2>
+        <button type="button" class="modal__close" data-close-modal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="newProjectForm">
+          <div class="form-group">
+            <label class="form-label form-label--required" for="projectTitleInput">Project Title</label>
+            <input type="text" class="input" id="projectTitleInput" placeholder="e.g., Food and Beverage Services NC II" required>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label form-label--required" for="programTypeSelect">Program Type</label>
+              <select class="input select" id="programTypeSelect" required>
+                <option value="">Select program...</option>
+                <option value="BTLEd">BTLEd (CMO 78 s. 2017)</option>
+                <option value="BTVTEd">BTVTEd (CMO 79 s. 2017)</option>
+                <option value="TVET-Tertiary">TVET Tertiary</option>
+                <option value="Custom">Custom Format</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label form-label--required" for="specializationSelect">Specialization</label>
+              <select class="input select" id="specializationSelect" required>
+                <option value="">Select specialization...</option>
+                <option value="Home Economics">Home Economics</option>
+                <option value="Industrial Arts">Industrial Arts</option>
+                <option value="ICT">Information and Communication Technology</option>
+                <option value="Agri-Fishery Arts">Agri-Fishery Arts</option>
+              </select>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label form-label--required" for="qualificationInput">TESDA Qualification</label>
+              <input type="text" class="input" id="qualificationInput" placeholder="e.g., Food and Beverage Services NC II" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label form-label--required" for="ncLevelSelect">NC Level</label>
+              <select class="input select" id="ncLevelSelect" required>
+                <option value="">Select level...</option>
+                <option value="NC I">NC I</option>
+                <option value="NC II">NC II</option>
+                <option value="NC III">NC III</option>
+                <option value="NC IV">NC IV</option>
+              </select>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="totalHoursInput">Total Hours</label>
+              <input type="number" class="input" id="totalHoursInput" placeholder="e.g., 54" min="1">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="totalUnitsInput">Total Units</label>
+              <input type="number" class="input" id="totalUnitsInput" placeholder="e.g., 3" min="1">
+            </div>
+          </div>
+          
+          <!-- BTVTEd-specific fields -->
+          <div id="btvtedFields" style="display: none;">
+            <div class="divider"></div>
+            <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--color-neutral-700);">BTVTEd-Specific Options</h4>
+            
+            <div class="form-group">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" id="tmIntegrationCheck">
+                <span class="checkbox__label">Include Teaching Methodology Integration (TM I/II)</span>
+              </label>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="nttcLevelSelect">NTTC Level (if applicable)</label>
+              <select class="input select" id="nttcLevelSelect">
+                <option value="">Not applicable</option>
+                <option value="NTTC I">NTTC I</option>
+                <option value="NTTC II">NTTC II</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="divider"></div>
+          
+          <div class="form-group">
+            <label class="form-label" for="authorInput">Author Name</label>
+            <input type="text" class="input" id="authorInput" placeholder="Your name">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="institutionInput">Institution</label>
+            <input type="text" class="input" id="institutionInput" placeholder="e.g., Tarlac State University">
+          </div>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary" data-close-modal>Cancel</button>
+        <button type="submit" form="newProjectForm" class="btn btn--primary">Create Project</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal: Open Project -->
+  <div class="modal-overlay" id="modalOpenProject">
+    <div class="modal modal--lg">
+      <div class="modal__header">
+        <h2 class="modal__title">Open Project</h2>
+        <button type="button" class="modal__close" data-close-modal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="search-input" style="margin-bottom: 16px;">
+          <svg class="search-input__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="input" id="projectSearchInput" placeholder="Search projects...">
+        </div>
+        <div id="projectList" style="max-height: 400px; overflow-y: auto;">
+          <!-- Projects listed here -->
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary" data-close-modal>Cancel</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal: Settings -->
+  <div class="modal-overlay" id="modalSettings">
+    <div class="modal modal--md">
+      <div class="modal__header">
+        <h2 class="modal__title">Settings</h2>
+        <button type="button" class="modal__close" data-close-modal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="properties-section">
+          <h4 class="properties-section__title">Institution Settings</h4>
+          <div class="properties-section__content">
+            <div class="form-group">
+              <label class="form-label" for="settingsInstitution">Default Institution Name</label>
+              <input type="text" class="input" id="settingsInstitution" placeholder="e.g., Tarlac State University">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsAuthor">Default Author Name</label>
+              <input type="text" class="input" id="settingsAuthor" placeholder="Your name">
+            </div>
+          </div>
+        </div>
+        
+        <div class="properties-section">
+          <h4 class="properties-section__title">Editor Settings</h4>
+          <div class="properties-section__content">
+            <div class="form-group">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" id="settingsAutoSave" checked>
+                <span class="checkbox__label">Enable auto-save (every 30 seconds)</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" id="settingsSpellCheck" checked>
+                <span class="checkbox__label">Enable spell check</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="properties-section">
+          <h4 class="properties-section__title">Data Management</h4>
+          <div class="properties-section__content">
+            <button type="button" class="btn btn--secondary btn--sm" id="btnExportAllData">
+              Export All Data
+            </button>
+            <button type="button" class="btn btn--danger btn--sm" id="btnClearAllData" style="margin-left: 8px;">
+              Clear All Data
+            </button>
+            <p class="form-hint" style="margin-top: 8px;">
+              Warning: Clearing data will permanently delete all projects and settings.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary" data-close-modal>Close</button>
+        <button type="button" class="btn btn--primary" id="btnSaveSettings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal: Add Reference -->
+  <div class="modal-overlay" id="modalAddReference">
+    <div class="modal modal--md">
+      <div class="modal__header">
+        <h2 class="modal__title">Add Reference</h2>
+        <button type="button" class="modal__close" data-close-modal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="addReferenceForm">
+          <div class="form-group">
+            <label class="form-label form-label--required" for="refType">Reference Type</label>
+            <select class="input select" id="refType" required>
+              <option value="book">Book</option>
+              <option value="article">Journal Article</option>
+              <option value="website">Website</option>
+              <option value="manual">Training Manual/Regulation</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label form-label--required" for="refAuthors">Author(s)</label>
+            <input type="text" class="input" id="refAuthors" placeholder="Last, F. M." required>
+            <span class="form-hint">Use APA 7th edition format</span>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label form-label--required" for="refYear">Year</label>
+            <input type="text" class="input" id="refYear" placeholder="2024" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label form-label--required" for="refTitle">Title</label>
+            <input type="text" class="input" id="refTitle" placeholder="Title of the work" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="refPublisher">Publisher/Source</label>
+            <input type="text" class="input" id="refPublisher" placeholder="Publisher name or website">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="refUrl">URL (if applicable)</label>
+            <input type="url" class="input" id="refUrl" placeholder="https://...">
+          </div>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary" data-close-modal>Cancel</button>
+        <button type="submit" form="addReferenceForm" class="btn btn--primary">Add Reference</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal: Export -->
+  <div class="modal-overlay" id="modalExport">
+    <div class="modal modal--md">
+      <div class="modal__header">
+        <h2 class="modal__title">Export Project</h2>
+        <button type="button" class="modal__close" data-close-modal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="properties-section">
+          <h4 class="properties-section__title">Export Format</h4>
+          <div class="properties-section__content">
+            <div class="form-group">
+              <label class="radio">
+                <input type="radio" class="radio__input" name="exportFormat" value="docx" checked>
+                <span class="radio__label">Microsoft Word (.docx) - Full CBLM Document</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="radio">
+                <input type="radio" class="radio__input" name="exportFormat" value="json">
+                <span class="radio__label">JSON (.json) - Project Backup</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="properties-section">
+          <h4 class="properties-section__title">Export Options</h4>
+          <div class="properties-section__content">
+            <div class="form-group">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" id="exportIncludeImages" checked>
+                <span class="checkbox__label">Include embedded images</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" id="exportIncludeRefs" checked>
+                <span class="checkbox__label">Include references section</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn--primary" id="btnDoExport">Export</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer">
+    <!-- Toasts appear here -->
+  </div>
+  
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+    <div style="text-align: center;">
+      <div class="loading-spinner"></div>
+      <div class="loading-text" id="loadingText">Loading...</div>
+    </div>
+  </div>
+  
+  <!-- Hidden file inputs -->
+  <input type="file" id="importFileInput" accept=".json" style="display: none;">
+  <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
+  
+  <!-- Main Application Script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

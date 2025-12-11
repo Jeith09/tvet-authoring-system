@@ -1,0 +1,548 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-01-15",
+  "description": "TESDA CBLM formatting specifications and document structure templates",
+  
+  "documentSettings": {
+    "pageSize": {
+      "width": "8.5in",
+      "height": "11in",
+      "orientation": "portrait"
+    },
+    "margins": {
+      "top": "1in",
+      "bottom": "1in",
+      "left": "1.5in",
+      "right": "1in"
+    },
+    "fonts": {
+      "body": {
+        "family": "Arial",
+        "size": "12pt",
+        "lineHeight": "1.5"
+      },
+      "headings": {
+        "h1": { "family": "Arial", "size": "16pt", "weight": "bold" },
+        "h2": { "family": "Arial", "size": "14pt", "weight": "bold" },
+        "h3": { "family": "Arial", "size": "12pt", "weight": "bold" },
+        "h4": { "family": "Arial", "size": "12pt", "weight": "bold", "style": "italic" }
+      }
+    }
+  },
+  
+  "programTypes": {
+    "BTLEd": {
+      "fullName": "Bachelor of Technology and Livelihood Education",
+      "cmo": "CMO No. 78, s. 2017",
+      "description": "Teacher education program for Grades 4-8 EPP and TLE",
+      "targetGrades": "Elementary (Grades 4-6) and Junior High School (Grades 7-8)",
+      "specializations": [
+        "Home Economics",
+        "Industrial Arts",
+        "Information and Communication Technology",
+        "Agri-Fishery Arts"
+      ],
+      "distinctFeatures": [
+        "K-12 Curriculum alignment",
+        "PPST integration",
+        "EPP/TLE teaching focus",
+        "Child-friendly pedagogy"
+      ],
+      "requiredSections": [
+        "preliminary",
+        "units",
+        "teachingExcellence",
+        "references"
+      ]
+    },
+    "BTVTEd": {
+      "fullName": "Bachelor of Technical-Vocational Teacher Education",
+      "cmo": "CMO No. 79, s. 2017",
+      "description": "Teacher education program for SHS TVL Track and TVET",
+      "targetGrades": "Senior High School (Grades 11-12) and Post-Secondary TVET",
+      "specializations": [
+        "Home Economics",
+        "Industrial Arts", 
+        "Information and Communication Technology",
+        "Agri-Fishery Arts"
+      ],
+      "distinctFeatures": [
+        "TESDA NC alignment",
+        "Teaching Methodology I & II integration",
+        "Industry immersion component",
+        "NTTC preparation",
+        "Lifelong learning focus"
+      ],
+      "requiredSections": [
+        "preliminary",
+        "units",
+        "tmIntegration",
+        "lifelongSkills",
+        "tvlAlignment",
+        "references"
+      ]
+    },
+    "TVET-Tertiary": {
+      "fullName": "TVET Tertiary CBLM",
+      "description": "Standard TESDA CBLM format for tertiary institutions",
+      "specializations": [
+        "As per TESDA Training Regulations"
+      ],
+      "distinctFeatures": [
+        "Full TESDA TR alignment",
+        "Industry competency focus",
+        "National Certification preparation"
+      ],
+      "requiredSections": [
+        "preliminary",
+        "units",
+        "references"
+      ]
+    }
+  },
+  
+  "sectionTypes": {
+    "preliminary": {
+      "label": "Preliminary Pages",
+      "order": 1,
+      "subsections": [
+        {
+          "id": "coverPage",
+          "label": "Cover Page",
+          "required": true,
+          "content": {
+            "elements": [
+              "institutionLogo",
+              "institutionName",
+              "documentTitle",
+              "qualificationTitle",
+              "ncLevel",
+              "specializationArea",
+              "authorName",
+              "datePublished"
+            ]
+          }
+        },
+        {
+          "id": "titlePage",
+          "label": "Title Page",
+          "required": true,
+          "content": {
+            "elements": [
+              "moduleTitle",
+              "unitOfCompetency",
+              "moduleDescriptor",
+              "nominalDuration"
+            ]
+          }
+        },
+        {
+          "id": "tableOfContents",
+          "label": "Table of Contents",
+          "required": true
+        },
+        {
+          "id": "traineeGuide",
+          "label": "Trainee's Guide / How to Use This Module",
+          "required": true,
+          "template": "This module contains training materials and activities for you to complete..."
+        },
+        {
+          "id": "competencyList",
+          "label": "List of Competencies",
+          "required": true
+        },
+        {
+          "id": "moduleContent",
+          "label": "Module Content Overview",
+          "required": true
+        },
+        {
+          "id": "learningOutcomeSummary",
+          "label": "Learning Outcome Summary",
+          "required": true
+        },
+        {
+          "id": "learningExperiences",
+          "label": "Learning Experiences",
+          "required": false
+        }
+      ]
+    },
+    
+    "unit": {
+      "label": "Unit of Competency",
+      "structure": {
+        "header": {
+          "elements": [
+            "unitTitle",
+            "unitDescriptor",
+            "learningOutcomes",
+            "nominalDuration"
+          ]
+        },
+        "childTypes": [
+          "information",
+          "self-check",
+          "answer-key",
+          "task",
+          "operation",
+          "job",
+          "performance-criteria"
+        ]
+      }
+    },
+    
+    "information": {
+      "label": "Information Sheet",
+      "numbering": "{unitNumber}.{sheetNumber}",
+      "structure": {
+        "introduction": {
+          "label": "Introduction",
+          "required": true,
+          "description": "Context and relevance of the topic"
+        },
+        "objectives": {
+          "label": "Learning Objectives",
+          "required": true,
+          "description": "What the trainee will learn"
+        },
+        "content": {
+          "label": "Content",
+          "required": true,
+          "description": "Main instructional content"
+        },
+        "summary": {
+          "label": "Summary",
+          "required": false,
+          "description": "Key points recap"
+        }
+      }
+    },
+    
+    "self-check": {
+      "label": "Self-Check",
+      "numbering": "{unitNumber}.{sheetNumber}",
+      "structure": {
+        "directions": {
+          "label": "Directions",
+          "required": true,
+          "template": "Answer the following questions. Write your answers on a separate sheet of paper."
+        },
+        "questions": {
+          "label": "Questions",
+          "required": true,
+          "questionTypes": [
+            "multipleChoice",
+            "trueFalse",
+            "fillInBlanks",
+            "identification",
+            "matching",
+            "shortAnswer"
+          ]
+        }
+      }
+    },
+    
+    "answer-key": {
+      "label": "Answer Key",
+      "numbering": "{unitNumber}.{sheetNumber}",
+      "note": "Should correspond to Self-Check with same number"
+    },
+    
+    "task": {
+      "label": "Task Sheet",
+      "numbering": "{unitNumber}.{sheetNumber}",
+      "structure": {
+        "title": {
+          "label": "Task Title",
+          "required": true
+        },
+        "performanceObjective": {
+          "label": "Performance Objective",
+          "required": true,
+          "template": "Given the necessary tools and materials, you should be able to {outcome} within {time} and meeting {criteria}."
+        },
+        "supplies": {
+          "label": "Supplies/Materials",
+          "required": true
+        },
+        "equipment": {
+          "label": "Equipment",
+          "required": true
+        },
+        "steps": {
+          "label": "Steps/Procedure",
+          "required": true
+        },
+        "assessment": {
+          "label": "Assessment Method",
+          "required": true
+        }
+      }
+    },
+    
+    "operation": {
+      "label": "Operation Sheet",
+      "numbering": "{unitNumber}.{sheetNumber}",
+      "structure": {
+        "title": {
+          "label": "Operation Title",
+          "required": true
+        },
+        "tools": {
+          "label": "Tools, Equipment, and Materials",
+          "required": true
+        },
+        "safety": {
+          "label": "Safety Precautions",
+          "required": true
+        },
+        "procedure": {
+          "label": "Procedure",
+          "required": true,
+          "format": "table",
+          "columns": ["Step", "Procedure", "Key Points", "Illustration"]
+        },
+        "quality": {
+          "label": "Quality Criteria",
+          "required": false
+        }
+      }
+    },
+    
+    "job": {
+      "label": "Job Sheet",
+      "numbering": "{unitNumber}.{sheetNumber}",
+      "structure": {
+        "title": {
+          "label": "Job Title",
+          "required": true
+        },
+        "performanceObjective": {
+          "label": "Performance Objective",
+          "required": true
+        },
+        "supplies": {
+          "label": "Supplies/Materials",
+          "required": true,
+          "includeQuantities": true
+        },
+        "equipment": {
+          "label": "Equipment",
+          "required": true
+        },
+        "drawing": {
+          "label": "Drawing/Plan",
+          "required": false
+        },
+        "procedure": {
+          "label": "Procedure",
+          "required": true
+        },
+        "assessment": {
+          "label": "Assessment Method",
+          "required": true
+        }
+      }
+    },
+    
+    "performance-criteria": {
+      "label": "Performance Criteria Checklist",
+      "numbering": "{unitNumber}.{sheetNumber}",
+      "structure": {
+        "task": {
+          "label": "Task/Competency",
+          "required": true
+        },
+        "criteria": {
+          "label": "Performance Criteria",
+          "required": true,
+          "format": "table",
+          "columns": ["Criteria", "Yes", "No", "N/A", "Remarks"],
+          "categories": [
+            "Preparation",
+            "Process/Procedure",
+            "Output/Product",
+            "Safety",
+            "Time",
+            "Work Habits"
+          ]
+        },
+        "rating": {
+          "label": "Rating",
+          "required": true,
+          "options": ["Competent", "Not Yet Competent"]
+        },
+        "comments": {
+          "label": "Comments/Recommendations",
+          "required": true
+        },
+        "signatures": {
+          "label": "Signatures",
+          "required": true,
+          "fields": ["Trainee", "Trainer", "Date"]
+        }
+      }
+    },
+    
+    "reference": {
+      "label": "References",
+      "format": "APA 7th Edition",
+      "structure": {
+        "categories": [
+          "Books",
+          "Journals/Articles",
+          "Training Regulations/Manuals",
+          "Online Resources"
+        ]
+      }
+    }
+  },
+  
+  "specialSections": {
+    "teachingExcellence": {
+      "label": "Teaching Excellence Application",
+      "forPrograms": ["BTLEd"],
+      "subsections": [
+        {
+          "id": "k12Connection",
+          "label": "K-12 Curriculum Connection",
+          "description": "How the competency aligns with K-12 EPP/TLE curriculum"
+        },
+        {
+          "id": "ppstAlignment",
+          "label": "PPST Alignment",
+          "description": "Connection to Philippine Professional Standards for Teachers"
+        },
+        {
+          "id": "teachingStrategies",
+          "label": "Suggested Teaching Strategies",
+          "description": "Age-appropriate pedagogical approaches"
+        }
+      ]
+    },
+    
+    "tmIntegration": {
+      "label": "Teaching Methodology Integration",
+      "forPrograms": ["BTVTEd"],
+      "subsections": [
+        {
+          "id": "instructionalPlanning",
+          "label": "Instructional Planning",
+          "description": "Lesson planning for TVL subjects"
+        },
+        {
+          "id": "microTeaching",
+          "label": "Micro-Teaching Application",
+          "description": "Practice teaching scenarios"
+        },
+        {
+          "id": "assessmentStrategies",
+          "label": "Assessment Strategies",
+          "description": "CBT assessment methodologies"
+        },
+        {
+          "id": "workshopManagement",
+          "label": "Workshop/Laboratory Management",
+          "description": "Managing practical learning environments"
+        }
+      ]
+    },
+    
+    "lifelongSkills": {
+      "label": "Lifelong Skills Application",
+      "forPrograms": ["BTVTEd"],
+      "subsections": [
+        {
+          "id": "communityTraining",
+          "label": "Extractable Community Training Module",
+          "description": "Adapting content for community-based training"
+        },
+        {
+          "id": "industryPartnership",
+          "label": "Industry Partnership Opportunities",
+          "description": "Potential industry linkages and OJT"
+        }
+      ]
+    },
+    
+    "tvlAlignment": {
+      "label": "TVL Curriculum Alignment",
+      "forPrograms": ["BTVTEd"],
+      "subsections": [
+        {
+          "id": "shsConnection",
+          "label": "SHS TVL Track Connection",
+          "description": "Alignment with Senior High School TVL subjects"
+        },
+        {
+          "id": "ncPreparation",
+          "label": "NC Assessment Preparation",
+          "description": "Preparing students for TESDA certification"
+        }
+      ]
+    }
+  },
+  
+  "formatting": {
+    "numberingFormats": {
+      "unit": "Unit {n}",
+      "informationSheet": "Information Sheet {unit}.{n}",
+      "selfCheck": "Self-Check {unit}.{n}",
+      "answerKey": "Answer Key {unit}.{n}",
+      "taskSheet": "Task Sheet {unit}.{n}",
+      "operationSheet": "Operation Sheet {unit}.{n}",
+      "jobSheet": "Job Sheet {unit}.{n}",
+      "performanceCriteria": "Performance Criteria Checklist {unit}.{n}"
+    },
+    
+    "tableStyles": {
+      "default": {
+        "borderStyle": "single",
+        "borderWidth": "1px",
+        "borderColor": "#000000",
+        "headerBackground": "#f4f5f7",
+        "cellPadding": "8px"
+      },
+      "performanceCriteria": {
+        "checkboxColumns": ["Yes", "No", "N/A"],
+        "columnWidths": {
+          "Criteria": "60%",
+          "Yes": "10%",
+          "No": "10%",
+          "N/A": "10%",
+          "Remarks": "10%"
+        }
+      },
+      "operationProcedure": {
+        "columnWidths": {
+          "Step": "10%",
+          "Procedure": "35%",
+          "Key Points": "30%",
+          "Illustration": "25%"
+        }
+      }
+    },
+    
+    "listStyles": {
+      "learningOutcomes": {
+        "type": "ordered",
+        "prefix": "LO",
+        "format": "LO{n}. "
+      },
+      "objectives": {
+        "type": "unordered",
+        "bullet": "•"
+      },
+      "procedures": {
+        "type": "ordered",
+        "format": "{n}. "
+      },
+      "materials": {
+        "type": "unordered",
+        "bullet": "•"
+      }
+    }
+  }
+}

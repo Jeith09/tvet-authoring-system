@@ -1,0 +1,145 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-01-15",
+  "categories": [
+    {
+      "id": "content-development",
+      "name": "Content Development",
+      "description": "Prompts for creating and expanding learning content"
+    },
+    {
+      "id": "assessment",
+      "name": "Assessment Creation",
+      "description": "Prompts for generating assessment items and rubrics"
+    },
+    {
+      "id": "formatting",
+      "name": "Formatting & Structure",
+      "description": "Prompts for organizing and structuring content"
+    },
+    {
+      "id": "language",
+      "name": "Language & Clarity",
+      "description": "Prompts for improving language and readability"
+    },
+    {
+      "id": "tesda-specific",
+      "name": "TESDA-Specific",
+      "description": "Prompts aligned with TESDA CBLM requirements"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "information-sheet-full",
+      "category": "content-development",
+      "name": "Complete Information Sheet",
+      "description": "Generate a complete information sheet for a learning outcome",
+      "template": "You are an expert TVET curriculum developer. Create a complete Information Sheet for the following learning outcome.\n\nQUALIFICATION: {qualification}\nNC LEVEL: {ncLevel}\nUNIT OF COMPETENCY: {unitTitle}\nLEARNING OUTCOME: {sectionTitle}\n\nThe Information Sheet should include:\n1. Introduction (relevance and importance)\n2. Learning Objectives (3-5 SMART objectives)\n3. Definition of Terms (key vocabulary)\n4. Content proper organized with headings and subheadings\n5. Safety considerations (if applicable)\n6. Summary of key points\n\nUse clear, simple language appropriate for TVET learners. Include examples from industry practice where relevant.\n\nGenerate the complete Information Sheet:"
+    },
+    {
+      "id": "learning-objectives-bloom",
+      "category": "content-development",
+      "name": "Learning Objectives (Bloom's Taxonomy)",
+      "description": "Generate objectives using Bloom's Taxonomy verbs",
+      "template": "Generate 5 learning objectives for the following topic using Bloom's Taxonomy action verbs.\n\nTOPIC: {sectionTitle}\nCONTEXT: {qualification} - {ncLevel}\n\nInclude objectives at different levels:\n- Knowledge (1 objective): define, list, identify, name\n- Comprehension (1 objective): explain, describe, summarize\n- Application (2 objectives): demonstrate, apply, perform, execute\n- Analysis/Evaluation (1 objective): analyze, evaluate, assess, compare\n\nFormat each objective as:\n\"After completing this lesson, the learner should be able to [verb] [specific outcome] [condition/criteria].\"\n\nProvide the learning objectives:"
+    },
+    {
+      "id": "expand-technical-content",
+      "category": "content-development",
+      "name": "Expand Technical Content",
+      "description": "Elaborate on technical content with examples",
+      "template": "You are an expert in {qualification}. Expand the following technical content with more detail, examples, and practical applications.\n\nCURRENT CONTENT:\n{selectedContent}\n\nEXPAND BY:\n1. Adding detailed explanations of technical concepts\n2. Including real-world industry examples\n3. Providing step-by-step breakdowns where applicable\n4. Adding tips from industry practice\n5. Including common mistakes to avoid\n\nMaintain technical accuracy while keeping language accessible to learners.\n\nProvide the expanded content:"
+    },
+    {
+      "id": "procedure-steps",
+      "category": "content-development",
+      "name": "Step-by-Step Procedure",
+      "description": "Create detailed procedural steps",
+      "template": "Create a detailed step-by-step procedure for the following task.\n\nTASK: {sectionTitle}\nQUALIFICATION: {qualification}\n\nFormat the procedure as:\n1. PREPARATION\n   - Tools and materials needed\n   - Safety precautions\n   - Workspace setup\n\n2. PROCEDURE\n   - Numbered steps (clear, single-action steps)\n   - Include checkpoints for quality\n   - Note safety reminders where applicable (marked with ⚠️)\n   - Include estimated time for major steps\n\n3. COMPLETION\n   - Quality checks\n   - Cleanup procedures\n   - Documentation requirements\n\nWrite in imperative mood. Each step should focus on one action.\n\nProvide the procedure:"
+    },
+    {
+      "id": "self-check-questions",
+      "category": "assessment",
+      "name": "Self-Check Questions",
+      "description": "Generate self-assessment questions",
+      "template": "Create a Self-Check questionnaire for the following Information Sheet content.\n\nTOPIC: {sectionTitle}\nCONTENT COVERED:\n{selectedContent}\n\nGenerate:\n1. Fill in the Blanks (3 items)\n2. Multiple Choice (3 items with 4 options each)\n3. True or False (3 items)\n4. Identification (2 items)\n\nFor each item:\n- Align with key concepts from the content\n- Make questions clear and unambiguous\n- Vary difficulty levels\n\nProvide an ANSWER KEY at the end.\n\nGenerate the Self-Check:"
+    },
+    {
+      "id": "performance-criteria-checklist",
+      "category": "assessment",
+      "name": "Performance Criteria Checklist",
+      "description": "Create task assessment checklist",
+      "template": "Create a Performance Criteria Checklist for assessing the following task.\n\nTASK: {sectionTitle}\nQUALIFICATION: {qualification}\nNC LEVEL: {ncLevel}\n\nORGANIZE CRITERIA BY:\n1. PREPARATION (workspace, tools, materials, PPE)\n2. PROCESS (correct sequence, techniques, safety compliance)\n3. OUTPUT (quality standards, specifications)\n4. TIME (completion within allotted time)\n5. WORK HABITS (cleanliness, organization, attitude)\n\nFORMAT AS TABLE:\n| Criteria | Yes | No | N/A | Remarks |\n\nMake each criterion:\n- Observable and measurable\n- Specific (avoid vague terms)\n- Aligned with industry standards\n\nInclude:\n- Space for trainer comments\n- Scoring guide (if applicable)\n- Signature lines for trainee and trainer\n\nGenerate the checklist:"
+    },
+    {
+      "id": "institutional-competency-assessment",
+      "category": "assessment",
+      "name": "Institutional Competency Assessment",
+      "description": "Create comprehensive unit assessment",
+      "template": "Create an Institutional Competency Assessment for the following Unit of Competency.\n\nUNIT: {unitTitle}\nQUALIFICATION: {qualification}\nNC LEVEL: {ncLevel}\n\nInclude:\n1. WRITTEN TEST (40%)\n   - Multiple Choice (10 items)\n   - True/False (5 items)\n   - Identification (5 items)\n   - Essay/Short Answer (2 items)\n\n2. PERFORMANCE TEST (60%)\n   - Task description\n   - Materials/Equipment provided\n   - Time allotment\n   - Performance criteria checklist\n\n3. ANSWER KEY for written test\n4. RATING SHEET for performance test\n\nAlign with TESDA assessment guidelines.\n\nGenerate the assessment:"
+    },
+    {
+      "id": "operation-sheet",
+      "category": "tesda-specific",
+      "name": "Operation Sheet",
+      "description": "Generate TESDA-format operation sheet",
+      "template": "Create an Operation Sheet following TESDA CBLM format.\n\nOPERATION: {sectionTitle}\nQUALIFICATION: {qualification}\n\nFORMAT:\n1. Operation Title\n2. Purpose/Objective\n3. Equipment, Tools, and Materials\n4. Safety Precautions\n5. Procedure Table:\n   | STEP | PROCEDURE | KEY POINTS | ILLUSTRATION |\n   (For illustration column, write [IMAGE: description of what should be shown])\n6. Quality Criteria\n\nPROCEDURE GUIDELINES:\n- Each step = one action\n- Key points highlight critical details\n- Include safety reminders where relevant\n\nGenerate the Operation Sheet:"
+    },
+    {
+      "id": "job-sheet",
+      "category": "tesda-specific",
+      "name": "Job Sheet",
+      "description": "Generate TESDA-format job sheet",
+      "template": "Create a Job Sheet following TESDA CBLM format.\n\nJOB TITLE: {sectionTitle}\nQUALIFICATION: {qualification}\nNC LEVEL: {ncLevel}\n\nFORMAT:\n1. Job Sheet Title\n2. Performance Objective (Given... should be able to...)\n3. Supplies/Materials (with quantities)\n4. Equipment\n5. Drawing/Plan [DIAGRAM: description]\n6. Steps/Procedure\n7. Assessment Method\n8. Performance Criteria\n\nThe job should:\n- Integrate multiple operations\n- Reflect realistic workplace scenario\n- Be completable within training timeframe\n- Meet industry standards\n\nGenerate the Job Sheet:"
+    },
+    {
+      "id": "simplify-language",
+      "category": "language",
+      "name": "Simplify Language",
+      "description": "Make content more accessible",
+      "template": "Simplify the following technical content to make it more accessible to TVET learners while maintaining technical accuracy.\n\nCONTENT:\n{selectedContent}\n\nGUIDELINES:\n1. Use simpler vocabulary (define technical terms when first used)\n2. Break complex sentences into shorter ones\n3. Use active voice\n4. Add examples to illustrate concepts\n5. Replace jargon with plain language equivalents\n6. Maintain all important information\n\nTarget reading level: High school graduate\n\nProvide the simplified content:"
+    },
+    {
+      "id": "professional-tone",
+      "category": "language",
+      "name": "Professional Tone",
+      "description": "Adjust to professional instructional tone",
+      "template": "Revise the following content to have a professional, instructional tone appropriate for TESDA CBLM materials.\n\nCONTENT:\n{selectedContent}\n\nADJUSTMENTS:\n1. Use formal but accessible language\n2. Remove casual expressions\n3. Ensure consistent second person (you/your) or imperative mood\n4. Make instructions clear and direct\n5. Maintain encouraging but professional tone\n6. Ensure gender-neutral language\n\nProvide the revised content:"
+    },
+    {
+      "id": "unit-overview",
+      "category": "formatting",
+      "name": "Unit Overview",
+      "description": "Create unit introduction and overview",
+      "template": "Create a Unit Overview section for the following Unit of Competency.\n\nUNIT: {unitTitle}\nQUALIFICATION: {qualification}\nNC LEVEL: {ncLevel}\n\nINCLUDE:\n1. UNIT TITLE\n2. UNIT DESCRIPTOR (This unit covers...)\n3. LEARNING OUTCOMES (numbered list)\n4. NOMINAL DURATION (hours)\n5. PREREQUISITES (if any)\n6. ASSESSMENT CRITERIA overview\n7. CONTEXT OF ASSESSMENT\n\nWrite in formal, professional tone. Align with TESDA Training Regulations format.\n\nGenerate the Unit Overview:"
+    },
+    {
+      "id": "trainee-guide",
+      "category": "tesda-specific",
+      "name": "Trainee's Guide",
+      "description": "Generate module usage guide for trainees",
+      "template": "Create a Trainee's Guide section for a CBLM module.\n\nQUALIFICATION: {qualification}\n\nINCLUDE SECTIONS:\n1. WELCOME MESSAGE\n2. HOW TO USE THIS MODULE\n   - Module structure explanation\n   - Icons/symbols used and their meanings\n   - Suggested study approach\n3. LEARNING ACTIVITIES GUIDE\n   - Information Sheets\n   - Self-Checks\n   - Task/Operation/Job Sheets\n4. ASSESSMENT INFORMATION\n   - Types of assessment\n   - How to prepare\n5. RESOURCES NEEDED\n6. FEEDBACK MECHANISM\n7. TIPS FOR SUCCESS\n\nWrite in friendly but professional tone, directly addressing the trainee.\n\nGenerate the Trainee's Guide:"
+    },
+    {
+      "id": "safety-precautions",
+      "category": "tesda-specific",
+      "name": "Safety Precautions",
+      "description": "Generate safety guidelines for a task",
+      "template": "Generate comprehensive safety precautions for the following task/operation.\n\nTASK: {sectionTitle}\nQUALIFICATION: {qualification}\n\nINCLUDE:\n1. PERSONAL PROTECTIVE EQUIPMENT (PPE) required\n   - List specific items\n   - Explain proper use\n\n2. WORKPLACE SAFETY\n   - Environmental requirements\n   - Hazard identification\n   - Emergency procedures\n\n3. EQUIPMENT SAFETY\n   - Proper handling\n   - Inspection requirements\n   - Maintenance considerations\n\n4. HEALTH HAZARDS (if applicable)\n   - Chemical hazards\n   - Physical hazards\n   - Ergonomic considerations\n\n5. DO's and DON'Ts (concise list)\n\nAlign with Philippine Occupational Safety and Health Standards.\n\nGenerate the safety precautions:"
+    },
+    {
+      "id": "btled-k12-connection",
+      "category": "tesda-specific",
+      "name": "BTLEd K-12 Connection",
+      "description": "Connect content to K-12 curriculum",
+      "template": "Create a K-12 Curriculum Connection section for BTLEd students.\n\nTOPIC: {sectionTitle}\nSPECIALIZATION: {specialization}\n\nINCLUDE:\n1. CURRICULUM ALIGNMENT\n   - Relevant K-12 Learning Competencies (Grades 4-8 EPP/TLE)\n   - Specific competency codes where applicable\n\n2. TEACHING APPLICATIONS\n   - How this content can be taught to elementary/junior high students\n   - Age-appropriate modifications\n   - Suggested activities for different grade levels\n\n3. PPST ALIGNMENT\n   - Relevant Philippine Professional Standards for Teachers domains\n\n4. CLASSROOM INTEGRATION IDEAS\n   - Sample lesson activities\n   - Assessment suggestions for K-12 context\n\nGenerate the K-12 connection:"
+    },
+    {
+      "id": "btvted-tm-integration",
+      "category": "tesda-specific",
+      "name": "BTVTEd TM Integration",
+      "description": "Teaching Methodology integration",
+      "template": "Create a Teaching Methodology Integration section for BTVTEd students.\n\nTOPIC: {sectionTitle}\nQUALIFICATION: {qualification}\n\nINCLUDE:\n1. INSTRUCTIONAL PLANNING\n   - Lesson plan components for this topic\n   - Suggested teaching strategies for TVL\n   - CBT/CBA methodologies\n\n2. MICRO-TEACHING APPLICATION\n   - Sample micro-teaching scenario\n   - Key teaching points to demonstrate\n\n3. ASSESSMENT STRATEGIES\n   - Formative assessment techniques\n   - Performance-based assessment design\n\n4. CLASSROOM/WORKSHOP MANAGEMENT\n   - Group organization strategies\n   - Resource management tips\n\n5. TM I/II COMPETENCY ALIGNMENT\n   - Specific TM competencies addressed\n\nGenerate the TM integration section:"
+    }
+  ]
+}

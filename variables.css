@@ -1,0 +1,506 @@
+/**
+ * TVET Learning Resource Authoring System
+ * CSS Design Tokens / Variables
+ * 
+ * Professional institutional design following Microsoft Word/Scrivener aesthetics
+ * For Philippine Higher Education TESDA-compliant CBLM authoring
+ * 
+ * @version 1.0.0
+ * @license MIT
+ */
+
+:root {
+  /* ========================================================================
+     COLOR PALETTE - Institutional Professional Theme
+     ======================================================================== */
+  
+  /* Primary Brand Colors */
+  --color-primary-900: #002766;
+  --color-primary-800: #003a8c;
+  --color-primary-700: #0747a6;
+  --color-primary-600: #0052cc;  /* Main primary - buttons, links, active states */
+  --color-primary-500: #0065ff;
+  --color-primary-400: #2684ff;
+  --color-primary-300: #4c9aff;
+  --color-primary-200: #b3d4ff;
+  --color-primary-100: #deebff;
+  --color-primary-50: #f0f7ff;
+  
+  /* Neutral/Gray Scale - Professional charcoal base */
+  --color-neutral-900: #172b4d;  /* Primary text */
+  --color-neutral-800: #253858;
+  --color-neutral-700: #344563;
+  --color-neutral-600: #505f79;  /* Secondary text */
+  --color-neutral-500: #5e6c84;
+  --color-neutral-400: #6b778c;  /* Muted text, placeholders */
+  --color-neutral-300: #8993a4;
+  --color-neutral-200: #c1c7d0;  /* Borders, dividers */
+  --color-neutral-100: #dfe1e6;  /* Light borders */
+  --color-neutral-75: #ebecf0;   /* Background hover */
+  --color-neutral-50: #f4f5f7;   /* Subtle backgrounds */
+  --color-neutral-25: #fafbfc;   /* Panel backgrounds */
+  --color-neutral-0: #ffffff;    /* White */
+  
+  /* Semantic Colors - Status and Feedback */
+  --color-success-700: #1b5e20;
+  --color-success-600: #2e7d32;
+  --color-success-500: #388e3c;
+  --color-success-100: #e8f5e9;
+  --color-success-50: #f1f8e9;
+  
+  --color-warning-700: #e65100;
+  --color-warning-600: #ef6c00;
+  --color-warning-500: #f57c00;
+  --color-warning-100: #fff3e0;
+  --color-warning-50: #fff8e1;
+  
+  --color-error-700: #b71c1c;
+  --color-error-600: #c62828;
+  --color-error-500: #d32f2f;
+  --color-error-100: #ffebee;
+  --color-error-50: #fef5f5;
+  
+  --color-info-700: #01579b;
+  --color-info-600: #0277bd;
+  --color-info-500: #0288d1;
+  --color-info-100: #e1f5fe;
+  --color-info-50: #e8f7fe;
+  
+  /* Document Structure Colors - For tree navigation */
+  --color-unit: #0052cc;
+  --color-preliminary: #6554c0;
+  --color-information: #00875a;
+  --color-activity: #ff8b00;
+  --color-assessment: #de350b;
+  --color-reference: #5e6c84;
+  
+  /* ========================================================================
+     TYPOGRAPHY - System Font Stack for Offline Reliability
+     ======================================================================== */
+  
+  /* Font Families */
+  --font-family-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+                        Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', 
+                        Arial, sans-serif;
+  --font-family-mono: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', 
+                      Menlo, Monaco, 'Courier New', monospace;
+  --font-family-document: 'Segoe UI', Cambria, 'Liberation Serif', Georgia, 
+                          'Times New Roman', Times, serif;
+  
+  /* Font Sizes - Modular scale (1.125 ratio) */
+  --font-size-xs: 0.694rem;    /* 11.1px */
+  --font-size-sm: 0.778rem;    /* 12.4px */
+  --font-size-base: 0.875rem;  /* 14px - Base size */
+  --font-size-md: 1rem;        /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.266rem;    /* 20.2px */
+  --font-size-2xl: 1.424rem;   /* 22.8px */
+  --font-size-3xl: 1.602rem;   /* 25.6px */
+  --font-size-4xl: 1.802rem;   /* 28.8px */
+  --font-size-5xl: 2.027rem;   /* 32.4px */
+  
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Line Heights */
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 1.75;
+  
+  /* Letter Spacing */
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+  
+  /* ========================================================================
+     SPACING - Consistent 4px Base Grid
+     ======================================================================== */
+  
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  
+  /* ========================================================================
+     LAYOUT - Three-Panel Scrivener-Style Layout
+     ======================================================================== */
+  
+  /* Panel Dimensions */
+  --layout-sidebar-width: 280px;
+  --layout-sidebar-min-width: 200px;
+  --layout-sidebar-max-width: 400px;
+  
+  --layout-properties-width: 320px;
+  --layout-properties-min-width: 280px;
+  --layout-properties-max-width: 450px;
+  
+  --layout-header-height: 48px;
+  --layout-toolbar-height: 40px;
+  --layout-statusbar-height: 28px;
+  
+  /* Editor Dimensions */
+  --layout-editor-max-width: 900px;
+  --layout-editor-padding-x: var(--space-8);
+  --layout-editor-padding-y: var(--space-6);
+  
+  /* Panel Resizer */
+  --layout-resizer-width: 4px;
+  --layout-resizer-hit-area: 12px;
+  
+  /* ========================================================================
+     BORDERS & SHAPES - Maximum 4px Border Radius
+     ======================================================================== */
+  
+  /* Border Radius - Institutional, not playful */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;      /* Maximum allowed */
+  --radius-full: 9999px; /* Only for avatars/badges */
+  
+  /* Border Widths */
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 3px;
+  
+  /* Border Colors */
+  --border-color-default: var(--color-neutral-200);
+  --border-color-subtle: var(--color-neutral-100);
+  --border-color-strong: var(--color-neutral-300);
+  --border-color-focus: var(--color-primary-500);
+  --border-color-error: var(--color-error-500);
+  --border-color-success: var(--color-success-500);
+  
+  /* ========================================================================
+     SHADOWS - Subtle, Professional Elevation
+     ======================================================================== */
+  
+  --shadow-xs: 0 1px 2px 0 rgba(23, 43, 77, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(23, 43, 77, 0.06), 
+               0 1px 2px -1px rgba(23, 43, 77, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(23, 43, 77, 0.06), 
+               0 2px 4px -2px rgba(23, 43, 77, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(23, 43, 77, 0.06), 
+               0 4px 6px -4px rgba(23, 43, 77, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(23, 43, 77, 0.08), 
+               0 8px 10px -6px rgba(23, 43, 77, 0.04);
+  
+  /* Inset shadows for inputs */
+  --shadow-inset: inset 0 1px 2px rgba(23, 43, 77, 0.06);
+  --shadow-inset-focus: inset 0 0 0 1px var(--color-primary-500);
+  
+  /* Panel shadows */
+  --shadow-panel: 0 1px 3px rgba(23, 43, 77, 0.08);
+  --shadow-dropdown: 0 4px 12px rgba(23, 43, 77, 0.12);
+  --shadow-modal: 0 12px 28px rgba(23, 43, 77, 0.16);
+  
+  /* ========================================================================
+     TRANSITIONS & ANIMATIONS - Professional, Not Playful
+     ======================================================================== */
+  
+  /* Duration */
+  --duration-instant: 50ms;
+  --duration-fast: 100ms;
+  --duration-normal: 150ms;
+  --duration-slow: 250ms;
+  --duration-slower: 350ms;
+  
+  /* Easing */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* Common Transitions */
+  --transition-colors: color var(--duration-fast) var(--ease-out),
+                       background-color var(--duration-fast) var(--ease-out),
+                       border-color var(--duration-fast) var(--ease-out);
+  --transition-opacity: opacity var(--duration-normal) var(--ease-out);
+  --transition-transform: transform var(--duration-normal) var(--ease-out);
+  --transition-shadow: box-shadow var(--duration-fast) var(--ease-out);
+  --transition-all: all var(--duration-normal) var(--ease-out);
+  
+  /* ========================================================================
+     Z-INDEX SCALE - Layered Architecture
+     ======================================================================== */
+  
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-drawer: 400;
+  --z-modal-backdrop: 500;
+  --z-modal: 600;
+  --z-popover: 700;
+  --z-tooltip: 800;
+  --z-toast: 900;
+  --z-max: 9999;
+  
+  /* ========================================================================
+     FORM ELEMENTS - Consistent Input Styling
+     ======================================================================== */
+  
+  /* Input dimensions */
+  --input-height-sm: 28px;
+  --input-height-md: 36px;
+  --input-height-lg: 44px;
+  
+  --input-padding-x: var(--space-3);
+  --input-padding-y: var(--space-2);
+  
+  /* Input colors */
+  --input-bg: var(--color-neutral-0);
+  --input-bg-disabled: var(--color-neutral-50);
+  --input-border: var(--color-neutral-200);
+  --input-border-hover: var(--color-neutral-300);
+  --input-border-focus: var(--color-primary-500);
+  --input-text: var(--color-neutral-900);
+  --input-placeholder: var(--color-neutral-400);
+  
+  /* ========================================================================
+     BUTTON STYLES - Professional, Institutional
+     ======================================================================== */
+  
+  /* Button dimensions */
+  --button-height-sm: 28px;
+  --button-height-md: 36px;
+  --button-height-lg: 44px;
+  
+  --button-padding-x-sm: var(--space-3);
+  --button-padding-x-md: var(--space-4);
+  --button-padding-x-lg: var(--space-5);
+  
+  /* Button font */
+  --button-font-size: var(--font-size-base);
+  --button-font-weight: var(--font-weight-medium);
+  
+  /* ========================================================================
+     ICONS - Lucide Icon System
+     ======================================================================== */
+  
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-stroke-width: 2;
+  
+  /* ========================================================================
+     DOCUMENT EDITOR - Rich Text Editing Area
+     ======================================================================== */
+  
+  /* Editor typography */
+  --editor-font-family: var(--font-family-document);
+  --editor-font-size: 12pt;
+  --editor-line-height: 1.5;
+  --editor-paragraph-spacing: 12pt;
+  
+  /* Editor margins (simulating document margins) */
+  --editor-margin-top: 1in;
+  --editor-margin-bottom: 1in;
+  --editor-margin-left: 1in;
+  --editor-margin-right: 1in;
+  
+  /* Page simulation */
+  --editor-page-width: 8.5in;
+  --editor-page-bg: var(--color-neutral-0);
+  --editor-page-shadow: var(--shadow-lg);
+  
+  /* ========================================================================
+     TREE VIEW - Document Navigation
+     ======================================================================== */
+  
+  --tree-indent: 20px;
+  --tree-item-height: 32px;
+  --tree-item-padding-x: var(--space-2);
+  --tree-item-padding-y: var(--space-1);
+  --tree-icon-size: var(--icon-size-sm);
+  --tree-connector-color: var(--color-neutral-200);
+  
+  /* Tree item states */
+  --tree-item-bg: transparent;
+  --tree-item-bg-hover: var(--color-neutral-50);
+  --tree-item-bg-selected: var(--color-primary-100);
+  --tree-item-bg-active: var(--color-primary-50);
+  --tree-item-text: var(--color-neutral-700);
+  --tree-item-text-selected: var(--color-primary-700);
+  
+  /* ========================================================================
+     SCROLLBAR - Custom Styling
+     ======================================================================== */
+  
+  --scrollbar-width: 8px;
+  --scrollbar-track-bg: transparent;
+  --scrollbar-thumb-bg: var(--color-neutral-300);
+  --scrollbar-thumb-bg-hover: var(--color-neutral-400);
+  --scrollbar-thumb-radius: var(--radius-lg);
+  
+  /* ========================================================================
+     FOCUS STATES - Accessibility
+     ======================================================================== */
+  
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-primary-400);
+  --focus-ring: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+  --focus-ring-offset-shadow: 0 0 0 var(--focus-ring-offset) var(--color-neutral-0);
+  
+  /* ========================================================================
+     MODAL & DIALOG
+     ======================================================================== */
+  
+  --modal-backdrop-bg: rgba(23, 43, 77, 0.5);
+  --modal-bg: var(--color-neutral-0);
+  --modal-border-radius: var(--radius-lg);
+  --modal-padding: var(--space-6);
+  --modal-width-sm: 400px;
+  --modal-width-md: 560px;
+  --modal-width-lg: 720px;
+  --modal-width-xl: 900px;
+  
+  /* ========================================================================
+     TOAST NOTIFICATIONS
+     ======================================================================== */
+  
+  --toast-max-width: 420px;
+  --toast-padding: var(--space-4);
+  --toast-border-radius: var(--radius-lg);
+  --toast-shadow: var(--shadow-lg);
+  
+  /* ========================================================================
+     TOOLTIP
+     ======================================================================== */
+  
+  --tooltip-bg: var(--color-neutral-900);
+  --tooltip-text: var(--color-neutral-0);
+  --tooltip-padding-x: var(--space-3);
+  --tooltip-padding-y: var(--space-2);
+  --tooltip-font-size: var(--font-size-sm);
+  --tooltip-max-width: 280px;
+  --tooltip-border-radius: var(--radius-md);
+  
+  /* ========================================================================
+     PROGRESS INDICATORS
+     ======================================================================== */
+  
+  --progress-height: 4px;
+  --progress-bg: var(--color-neutral-100);
+  --progress-fill: var(--color-primary-600);
+  --progress-border-radius: var(--radius-full);
+  
+  /* ========================================================================
+     BADGES & TAGS
+     ======================================================================== */
+  
+  --badge-height: 20px;
+  --badge-padding-x: var(--space-2);
+  --badge-font-size: var(--font-size-xs);
+  --badge-font-weight: var(--font-weight-medium);
+  --badge-border-radius: var(--radius-sm);
+  
+  /* ========================================================================
+     DATA TABLE
+     ======================================================================== */
+  
+  --table-header-bg: var(--color-neutral-50);
+  --table-row-bg: var(--color-neutral-0);
+  --table-row-bg-hover: var(--color-neutral-25);
+  --table-row-bg-selected: var(--color-primary-50);
+  --table-border-color: var(--color-neutral-100);
+  --table-cell-padding-x: var(--space-4);
+  --table-cell-padding-y: var(--space-3);
+  
+  /* ========================================================================
+     TESDA/CBLM SPECIFIC - Document Structure Colors
+     ======================================================================== */
+  
+  /* Section type indicators */
+  --cblm-preliminary-color: #6554c0;
+  --cblm-information-color: #00875a;
+  --cblm-self-check-color: #0065ff;
+  --cblm-task-color: #ff8b00;
+  --cblm-operation-color: #ff5630;
+  --cblm-job-color: #de350b;
+  --cblm-assessment-color: #403294;
+  --cblm-reference-color: #5e6c84;
+  
+  /* Unit status indicators */
+  --status-draft: var(--color-neutral-400);
+  --status-in-progress: var(--color-warning-500);
+  --status-review: var(--color-info-500);
+  --status-complete: var(--color-success-500);
+  
+  /* ========================================================================
+     PROGRAM TYPE THEMING - BTLEd vs BTVTEd
+     ======================================================================== */
+  
+  /* BTLEd Theme (Teacher Education focus) */
+  --btled-primary: #0052cc;
+  --btled-accent: #00875a;
+  
+  /* BTVTEd Theme (Vocational Education focus) */
+  --btvted-primary: #0747a6;
+  --btvted-accent: #ff8b00;
+  
+  /* ========================================================================
+     PRINT STYLES - For PDF/Print Preview
+     ======================================================================== */
+  
+  --print-page-margin: 1in;
+  --print-font-size: 12pt;
+  --print-line-height: 1.5;
+  --print-header-height: 0.5in;
+  --print-footer-height: 0.5in;
+}
+
+/* ============================================================================
+   DARK MODE SUPPORT (Future Enhancement)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  :root.theme-auto {
+    /* Dark mode variables would be defined here */
+    /* Currently not implemented - professional tools typically use light mode */
+  }
+}
+
+/* ============================================================================
+   HIGH CONTRAST MODE - Accessibility
+   ============================================================================ */
+
+@media (prefers-contrast: high) {
+  :root {
+    --color-primary-600: #0044aa;
+    --border-color-default: var(--color-neutral-400);
+    --input-border: var(--color-neutral-500);
+  }
+}
+
+/* ============================================================================
+   REDUCED MOTION - Accessibility
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "name": "TVET Learning Resource Authoring System",
+  "short_name": "TVET Author",
+  "description": "Create TESDA-compliant Competency-Based Learning Materials for BTLEd and BTVTEd programs",
+  "version": "1.0.0",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0052cc",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='24' fill='%230052cc'/%3E%3Cpath d='M48 60h96v12H48v-12zm0 30h96v12H48v-12zm0 30h60v12H48v-12z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='64' fill='%230052cc'/%3E%3Cpath d='M128 160h256v32H128v-32zm0 80h256v32H128v-32zm0 80h160v32H128v-32z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Crect width='1280' height='720' fill='%23f4f5f7'/%3E%3Crect x='0' y='0' width='1280' height='48' fill='%230052cc'/%3E%3Crect x='0' y='48' width='280' height='672' fill='%23ffffff'/%3E%3Crect x='280' y='48' width='680' height='672' fill='%23ffffff'/%3E%3Crect x='960' y='48' width='320' height='672' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "label": "Editor Interface"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Project",
+      "short_name": "New",
+      "description": "Create a new CBLM project",
+      "url": "/index.html?action=new",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='12' fill='%230052cc'/%3E%3Cpath d='M48 24v48M24 48h48' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Open Project",
+      "short_name": "Open",
+      "description": "Open an existing project",
+      "url": "/index.html?action=open",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='12' fill='%230052cc'/%3E%3Cpath d='M24 40V32a8 8 0 018-8h12l8 12h20a8 8 0 018 8v24a8 8 0 01-8 8H32a8 8 0 01-8-8V40z' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "file_handlers": [
+    {
+      "action": "/index.html",
+      "accept": {
+        "application/json": [".json"]
+      }
+    }
+  ],
+  "share_target": {
+    "action": "/index.html",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "file",
+          "accept": ["application/json", ".json"]
+        }
+      ]
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+tvet",
+      "url": "/index.html?project=%s"
+    }
+  ],
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
+}
